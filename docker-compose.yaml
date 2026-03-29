@@ -1,0 +1,17 @@
+services:
+  comfyui:
+    image: sdonis/comfyui:0.0.3
+    container_name: comfyui
+    ports:
+      - "8188:8188"
+    volumes:
+      - /home/doniss/comfy/ComfyUI/models:/root/comfy/ComfyUI/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    stdin_open: true # Equivalent to -i
+    tty: true        # Equivalent to -t
