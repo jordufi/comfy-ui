@@ -5,7 +5,7 @@ services:
     ports:
       - "8188:8188"
     volumes:
-      - /home/doniss/comfy/ComfyUI/models:/root/comfy/ComfyUI/models
+      - ${HOST_APP_DIR}/models:/root/comfy/ComfyUI/models
     deploy:
       resources:
         reservations:
